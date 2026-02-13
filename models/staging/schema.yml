@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_sap_intf
+    description: "Standardizes and enriches SAP interface staging data. Source: {{ var('source_raw_schema') }}.{{ var('source_stg_sap_intf') }}."
+    columns:
+      - name: SAP_DOC_TYP_CD
+        description: "SAP document type code."
+        tests:
+          - not_null
+      - name: SAP_CO_SENT_CD
+        description: "SAP company code sent cd."
+        tests:
+          - not_null
+      - name: TRAN_CRCY_CD
+        description: "Transaction currency code."
+        tests:
+          - not_null
+      - name: eff_fm_tistmp
+        description: "Effective from timestamp (partition column)"
+        tests:
+          - not_null
+      - name: eff_to_tistmp
+        description: "Effective to timestamp."
+        tests:
+          - not_null
+
+  - name: stg_wrk_sap_doc_typ
+    description: "Standardized lookup of SAP document type mapping (cash transaction indicator, etc) from {{ var('source_ref_schema') }}.{{ var('source_wrk_sap_doc_typ') }}."
+    columns:
+      - name: SAP_DOC_TYP_CD
+        description: "SAP document type code."
+        tests:
+          - not_null
+      - name: CASH_TRAN_FG
+        description: "Cash transaction flag."
+        tests:
+          - not_null
+          - accepted_values: {values: ['Y', 'N']} 

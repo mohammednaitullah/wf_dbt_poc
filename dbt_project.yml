@@ -1,0 +1,31 @@
+name: 'sap_interface_files'
+version: '1.0.0'
+profile: 'default'
+config-version: 2
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_modules"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+data-paths: ["data"]
+
+docs-paths: ["docs"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+
+vars:
+  source_raw_schema: 'RAW'
+  source_stg_sap_intf: 'STG_SAP_INTF'
+  source_ref_schema: 'REF'
+  source_wrk_sap_doc_typ: 'WRK_SAP_DOC_TYP'
+  target_mart_schema: 'DBAALL'
+  target_wrk_sap_interface_files: 'wrk_sap_interface_files'
+  target_wrk_sap_interface_files_arc: 'wrk_sap_interface_files_arc'
+  prod_environment: 'PROD'
+  arch_batch_id: 268547
+  arch_pop_info_id: 5716103
+  record_partition_col: 'eff_fm_tistmp'

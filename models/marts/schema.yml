@@ -1,0 +1,117 @@
+version: 2
+models:
+  - name: wrk_sap_interface_files
+    description: "Main SAP interface file output. See mapping. Row types (0 - header, 1 - doc header, 2 - detail, 3 - force-balance, 4/5 - trailer)."
+    columns:
+      - name: row_type
+        description: "Record type code. 0=Header, 1=Doc, 2=Detail, 3=ForceBalance, 4/5=Trailer."
+        tests:
+          - not_null
+          - accepted_values: { values: [0, 1, 2, 3, 4, 5, 6] }
+      - name: row_count
+        description: "Row count per record type."
+        tests:
+          - not_null
+      - name: data
+        description: "Formatted record string per row type."
+        tests:
+          - not_null
+      - name: file_name
+        description: "Composed SAP interface filename."
+        tests:
+          - not_null
+      - name: doc_typ_flag
+        description: "Doc type cash transaction flag."
+        tests:
+          - not_null
+          - accepted_values: {values: ['Y', 'N']}
+      - name: eff_fm_tistmp
+        description: "Effective from timestamp (partition column)."
+        tests:
+          - not_null
+      - name: eff_to_tistmp
+        description: "Effective to timestamp."
+        tests:
+          - not_null
+      - name: pop_info_id
+        description: "POP info id (run parameter)."
+        tests:
+          - not_null
+      - name: updt_pop_info_id
+        description: "Update POP info id (same as pop_info_id)."
+        tests:
+          - not_null
+      - name: bat_id
+        description: "Run batch id (parameter)."
+        tests:
+          - not_null
+      - name: sap_doc_typ_cd
+        description: "SAP document type code."
+        tests:
+          - not_null
+      - name: sap_co_sent_cd
+        description: "SAP company code sent code."
+        tests:
+          - not_null
+      - name: tran_crcy_cd
+        description: "Transaction currency code."
+        tests:
+          - not_null
+
+  - name: wrk_sap_interface_files_arc
+    description: "Archive SAP interface mart (same logic but appends; see wrk_sap_interface_files)."
+    columns:
+      - name: row_type
+        description: "Record type code."
+        tests:
+          - not_null
+          - accepted_values: { values: [0, 1, 2, 3, 4, 5, 6] }
+      - name: row_count
+        description: "Row count per record type."
+        tests:
+          - not_null
+      - name: data
+        description: "Formatted record string per row type."
+        tests:
+          - not_null
+      - name: file_name
+        description: "Composed SAP interface filename."
+        tests:
+          - not_null
+      - name: doc_typ_flag
+        description: "Doc type cash transaction flag."
+        tests:
+          - not_null
+          - accepted_values: {values: ['Y', 'N']}
+      - name: eff_fm_tistmp
+        description: "Effective from timestamp (partition column)."
+        tests:
+          - not_null
+      - name: eff_to_tistmp
+        description: "Effective to timestamp."
+        tests:
+          - not_null
+      - name: pop_info_id
+        description: "POP info id (run parameter)."
+        tests:
+          - not_null
+      - name: updt_pop_info_id
+        description: "Update POP info id (same as pop_info_id)."
+        tests:
+          - not_null
+      - name: bat_id
+        description: "Run batch id."
+        tests:
+          - not_null
+      - name: sap_doc_typ_cd
+        description: "SAP document type code."
+        tests:
+          - not_null
+      - name: sap_co_sent_cd
+        description: "SAP company code sent code."
+        tests:
+          - not_null
+      - name: tran_crcy_cd
+        description: "Transaction currency code."
+        tests:
+          - not_null
